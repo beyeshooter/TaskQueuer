@@ -36,62 +36,22 @@ queue.on("events", (evt) => {
 queue.processQueue();
 ```
 
-## Axios + network retry example
+## Examples
 
-`requiresNetwork = true` makes transient network errors (5xx, timeouts, DNS, axios network errors) back off and retry with exponential jitter. The sample below intentionally fails twice, then succeeds, so you can observe retries:
-
-```ts
-import axios from "axios";
-import TaskQueue from "taskqueuer";
-
-const queue = new TaskQueue(
-  true,
-  false,
-  undefined,
-  "./.database.sqlite3",
-  "./encrypt.key"
-);
-const http = axios.create({ timeout: 2000 });
-
-let attempts = 0;
-queue.enqueue(
-  "axios-flaky",
-  async () => {
-    attempts++;
-    const url =
-      attempts < 3
-        ? "https://postman-echo.com/status/503"
-        : "https://postman-echo.com/delay/1"; // returns 200 after ~1s
-
-    console.log(`[axios] attempt ${attempts} -> ${url}`);
-    const res = await http.get(url);
-    console.log(`[axios] status ${res.status}`);
-  },
-  undefined,
-  5,
-  true, // requiresNetwork -> retry on transient errors
-  750 // backoff base ms to keep the demo quick
-);
-
-queue.enqueue(
-  "axios-no-network-flag",
-  async () => {
-    await http.get("https://postman-echo.com/status/503"); // fails, no retry
-  },
-  undefined,
-  2,
-  false // requiresNetwork = false -> no retry on transient network errors
-);
-
-queue.on("events", (evt) => console.log("event:", evt.name, evt.data));
-queue.processQueue();
-```
-
-### Run the compiled dist demo
+Run any example (builds first):
 
 ```bash
-npm run example:dist
+npm run example:basic        # simple enqueue + validator skip
+npm run example:network      # flaky network with retry/backoff
+npm run example:persistence  # persists tasks to SQLite + encryption
+npm run example:sort         # custom sorting comparator
 ```
+
+### Axios / network retry
+See `examples/network.mjs` for a flaky HTTP task that retries on 503s, then succeeds.
+
+### Persistence + encryption
+See `examples/persistence.mjs` for persisted + encrypted tasks using a dedicated example DB/key path.
 
 ## Persistence + encryption
 

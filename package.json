@@ -14,7 +14,10 @@
     "dev": "tsx watch src/index.ts",
     "start": "tsx src/index.ts",
     "build": "tsc && tsc-alias",
-    "example": "npm run build && node examples/dist-basic.mjs"
+    "example:basic": "npm run build && node examples/basic.mjs",
+    "example:network": "npm run build && node examples/network.mjs",
+    "example:persistence": "npm run build && node examples/persistence.mjs",
+    "example:sort": "npm run build && node examples/custom-sort.mjs"
   },
   "keywords": [
     "task-queue",
