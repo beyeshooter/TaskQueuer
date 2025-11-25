@@ -1,0 +1,41 @@
+{
+  "name": "taskqueuer",
+  "version": "0.0.1",
+  "description": "A tiny TypeScript task runner with retries, backoff, persistence (SQLite), and optional encryption for queued task payloads.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc && tsc-alias",
+    "example": "npm run build && node examples/dist-basic.mjs"
+  },
+  "keywords": [
+    "task-queue",
+    "retry",
+    "backoff",
+    "sqlite",
+    "typescript",
+    "worker",
+    "persistence",
+    "encryption"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsc-alias": "^1.8.16",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
